@@ -36,12 +36,29 @@ void app_main(void)
 
     gpio_config(&taster_config);
 
-while (1)
-{
-    int zustand = gpio_get_level(TASTER);
+    ampel(0, 0, 1);
 
-    printf("Taster: %d\n", zustand);
+    while (gpio_get_level(TASTER) == 0)
+    {
+        vTaskDelay(pdMS_TO_TICKS(20));
+    }
 
-    vTaskDelay(pdMS_TO_TICKS(200));
-}
+    while (1)
+    {
+        if (gpio_get_level(TASTER) == 0)
+        {
+            ampel(0, 1, 0);
+            vTaskDelay(pdMS_TO_TICKS(1000));
+
+            ampel(1, 0, 0);
+            vTaskDelay(pdMS_TO_TICKS(5000));
+
+            ampel(1, 1, 0);
+            vTaskDelay(pdMS_TO_TICKS(1000));
+
+            ampel(0, 0, 1);
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(20));
+    }
 }
