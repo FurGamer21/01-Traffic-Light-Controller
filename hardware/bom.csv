@@ -1,1 +1,12 @@
-Reference,Part,Quantity,Value,Notes
+"Reference","Part","Quantity","Value","Notes"
+"U1","NodeMCU ESP32S","1","NodeMCU ESP-32S V1.1","Q1/Q5: Board und Revision fotografisch bestaetigt; Modulschirm ESP-32; Hersteller/genaue Modul-Teilenummer offen"
+"D1","LED rot","1","rot","Q2 bisheriger Aufbau; genaue Teilenummer/Bauform/elektrische Daten offen"
+"D2","LED gelb","1","gelb","Q2 bisheriger Aufbau; genaue Teilenummer/Bauform/elektrische Daten offen"
+"D3","LED gruen","1","gruen","Q2 bisheriger Aufbau; genaue Teilenummer/Bauform/elektrische Daten offen"
+"R1","LED-Vorwiderstand rot","1","220 Ohm","Q6 Nutzer bestaetigt 220 Ohm je Widerstand laut Bauteilauswahl am 08.12.2026; keine Messung; Toleranz/Belastbarkeit offen"
+"R2","LED-Vorwiderstand gelb","1","220 Ohm","Q6 Nutzer bestaetigt 220 Ohm je Widerstand laut Bauteilauswahl am 08.12.2026; keine Messung; Toleranz/Belastbarkeit offen"
+"R3","LED-Vorwiderstand gruen","1","220 Ohm","Q6 Nutzer bestaetigt 220 Ohm je Widerstand laut Bauteilauswahl am 08.12.2026; keine Messung; Toleranz/Belastbarkeit offen"
+"SW1","Taster","1","Schliesser gegen GND","Q2 Aufbau; Q3 interner Pull-up im Code; exakter Typ/Kontakte offen"
+"BB1","Breadboard","1","OFFEN","Q2 bisheriger Aufbau; Typ/Schienenaufteilung am Aufbau pruefen"
+"W","Steckleitungen","6","Laengen OFFEN","Q5 Fotozaehlung: rot/gelb/tuerkis/braun-oliv/schwarz/blau; elektrische Signalzuordnung separat pruefen"
+"USB","USB-Datenkabel","1","USB-Kabel","Q5 ein angeschlossenes Kabel sichtbar; Laenge und elektrischer Versorgungspfad nicht bestimmt"

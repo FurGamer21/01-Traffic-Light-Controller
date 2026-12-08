@@ -23,3 +23,7 @@ Desktop.ini
 secrets/
 *.key
 *.pem
+
+# KiCad local editor state and temporary locks
+*.kicad_prl
+~*.lck

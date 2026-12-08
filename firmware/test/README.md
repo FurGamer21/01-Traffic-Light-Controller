@@ -13,3 +13,9 @@ idf.py -p COMx flash monitor
 Die Test-App ersetzt beim Flashen die normale Firmware. Im seriellen Unity-Menue
 Tests auswaehlen; danach bei Bedarf die normale Firmware erneut flashen.
 Die normale Anwendung aus firmware/ und die Test-App haben getrennte Build-Ordner.
+## Host-Unit-Tests
+
+PC-Tests fuer Ampel und Taster liegen separat unter [host/](host/README.md).
+Die Aussage "Noch keine Testfaelle vorhanden" oben bezieht sich auf diese
+ESP-IDF-Unity-Test-App. Die Host-Tests werden mit eigenem CMake-Aufruf gebaut.
+Anleitung, Testumfang und aktueller Pruefstand stehen in `host/README.md`.

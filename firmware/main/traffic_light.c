@@ -1,4 +1,5 @@
 #include "traffic_light.h"
+
 #include "driver/gpio.h"
 #include "esp_err.h"
 #include "freertos/task.h"
@@ -6,6 +7,10 @@
 #define ROT GPIO_NUM_23
 #define GELB GPIO_NUM_22
 #define GRUEN GPIO_NUM_21
+
+#define GELBZEIT_MS 1000
+#define ROTZEIT_MS 5000
+#define ROT_GELBZEIT_MS 1000
 
 // Mögliche Ampelzustände
 typedef enum
@@ -19,9 +24,9 @@ typedef enum
 // Funktion zur LED-Ansteuerung
 static void ampel(int rot, int gelb, int gruen)
 {
-    gpio_set_level(ROT, rot);
-    gpio_set_level(GELB, gelb);
-    gpio_set_level(GRUEN, gruen);
+    ESP_ERROR_CHECK(gpio_set_level(ROT, rot));
+    ESP_ERROR_CHECK(gpio_set_level(GELB, gelb));
+    ESP_ERROR_CHECK(gpio_set_level(GRUEN, gruen));
 }
 
 static AmpelZustand zustand;
@@ -30,7 +35,7 @@ static TickType_t startzeit;
 void traffic_light_init(void)
 {
     // LEDs als Ausgänge konfigurieren
-    gpio_config_t config = {
+    const gpio_config_t config = {
         .pin_bit_mask = (1ULL << ROT) |
                         (1ULL << GELB) |
                         (1ULL << GRUEN),
@@ -53,47 +58,38 @@ void traffic_light_update(TickType_t jetzt, bool tastendruck)
     switch (zustand)
     {
         case ZUSTAND_GRUEN:
-
             if (tastendruck)
             {
                 ampel(0, 1, 0);
                 startzeit = jetzt;
                 zustand = ZUSTAND_GELB;
             }
-
             break;
 
         case ZUSTAND_GELB:
-
-            if (jetzt - startzeit >= pdMS_TO_TICKS(1000))
+            if (jetzt - startzeit >= pdMS_TO_TICKS(GELBZEIT_MS))
             {
                 ampel(1, 0, 0);
                 startzeit = jetzt;
                 zustand = ZUSTAND_ROT;
             }
-
             break;
 
         case ZUSTAND_ROT:
-
-            if (jetzt - startzeit >= pdMS_TO_TICKS(5000))
+            if (jetzt - startzeit >= pdMS_TO_TICKS(ROTZEIT_MS))
             {
                 ampel(1, 1, 0);
                 startzeit = jetzt;
                 zustand = ZUSTAND_ROT_GELB;
             }
-
             break;
 
         case ZUSTAND_ROT_GELB:
-
-            if (jetzt - startzeit >= pdMS_TO_TICKS(1000))
+            if (jetzt - startzeit >= pdMS_TO_TICKS(ROT_GELBZEIT_MS))
             {
                 ampel(0, 0, 1);
                 zustand = ZUSTAND_GRUEN;
             }
-
             break;
     }
-
 }

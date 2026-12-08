@@ -1,4 +1,5 @@
 #include "button.h"
+
 #include "driver/gpio.h"
 #include "esp_err.h"
 #include "freertos/task.h"
@@ -15,7 +16,7 @@ static TickType_t letzte_aenderung;
 void button_init(void)
 {
     // Taster als Eingang konfigurieren
-    gpio_config_t taster_config = {
+    const gpio_config_t taster_config = {
         .pin_bit_mask = (1ULL << TASTER),
         .mode = GPIO_MODE_INPUT,
         .pull_up_en = GPIO_PULLUP_ENABLE,
@@ -34,7 +35,7 @@ void button_init(void)
 bool button_update(TickType_t jetzt)
 {
     // Taster auslesen
-    int rohwert = gpio_get_level(TASTER);
+    const int rohwert = gpio_get_level(TASTER);
 
     // Signaländerung erkennen
     if (rohwert != letzter_rohwert)
@@ -50,16 +51,14 @@ bool button_update(TickType_t jetzt)
         stabiler_taster = rohwert;
     }
 
-    int taster = stabiler_taster;
-
     // Taster nach dem Loslassen freigeben
-    if (taster == 1)
+    if (stabiler_taster == 1)
     {
         taster_bereit = true;
     }
 
     // Neuen Tastendruck erkennen
-    bool tastendruck = (taster == 0 && taster_bereit);
+    const bool tastendruck = (stabiler_taster == 0 && taster_bereit);
 
     if (tastendruck)
     {

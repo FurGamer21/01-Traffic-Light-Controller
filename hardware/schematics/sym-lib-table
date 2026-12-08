@@ -1,0 +1,3 @@
+(sym_lib_table
+ (lib (name "TrafficLight")(type "KiCad")(uri "${KIPRJMOD}/TrafficLight.kicad_sym")(options "")(descr "Used board signals and external traffic-light components"))
+)
