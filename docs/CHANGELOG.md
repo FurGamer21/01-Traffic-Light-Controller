@@ -1,8 +1,13 @@
 # Changelog
 
+## Nach v1.0.0
+
+- GitHub-Links und Portfolio-/Bewerbungsnotizen auf main ergaenzt.
+  Der validierte Tag und das Quellpaket bleiben unveraendert.
+
 ## 1.0.0 - 2026-12-08
 
-Erster lokaler Portfolio-Quellrelease. GitHub-Veroeffentlichung steht aus.
+Erster Portfolio-Quellrelease. [GitHub-Release](https://github.com/FurGamer21/01-Traffic-Light-Controller/releases/tag/v1.0.0).
 
 ### Funktion
 

@@ -1,6 +1,6 @@
 # Traffic Light Controller
 
-Version **v1.0.0** - lokaler Quellrelease vom 8. Dezember 2026.
+Version **[v1.0.0](https://github.com/FurGamer21/01-Traffic-Light-Controller/releases/tag/v1.0.0)** - Portfolio-Quellrelease vom 8. Dezember 2026.
 [Release-Notizen und Pruefumfang](docs/release-v1.0.0.md).
 
 Tastergesteuerte Ampel auf einem **NodeMCU ESP-32S V1.1**, programmiert in C
@@ -98,6 +98,7 @@ ESP-IDF-Build noch elektrische Messungen am Board.
 - [Technische Entscheidungen](docs/decisions.md)
 - [Codequalitaet und Pruefbericht](docs/code-quality.md)
 - [Aktueller Validierungsbericht](docs/validation-report.md)
+- [Portfolio- und Bewerbungsnotizen](docs/portfolio.md)
 - [Changelog](docs/CHANGELOG.md)
 
 Die Firmware ist modularisiert. Host-Tests, Hardwaredokumentation und ein
@@ -105,7 +106,7 @@ gepruefter KiCad-Anschlussplan liegen vor. Schritt 17 ist fuer den
 dokumentierten Funktionsumfang abgeschlossen: 52 Host-Testfallausfuehrungen,
 frischer 4-MB-Firmwarebuild, verifiziertes Flashen und sechs vom Nutzer
 bestaetigte Hardware-Funktionspruefungen. Dieser Quellstand ist als
-Portfolio-Version v1.0.0 festgehalten; eine GitHub-Veroeffentlichung steht aus.
+Portfolio-Version v1.0.0 im [oeffentlichen GitHub-Repository](https://github.com/FurGamer21/01-Traffic-Light-Controller) veroeffentlicht.
 
 Unbekannte Bauteilspezifikationen, geplante Zusatztests und offene Messungen
 sind in Hardware-Uebersicht und Testplan ausgewiesen. Weiterentwicklungen

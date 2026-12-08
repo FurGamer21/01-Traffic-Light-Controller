@@ -1,9 +1,12 @@
 # Release v1.0.0
 
-Datum: 8. Dezember 2026. Lokaler, annotierter Git-Tag `v1.0.0`.
+Datum: 8. Dezember 2026. Annotierter Git-Tag `v1.0.0`.
 Erster Quellrelease des Traffic Light Controllers als Embedded-Portfolio-
-Lernprojekt. Commit und Tag sind lokal; ein Git-Remote ist noch nicht
-eingerichtet und es wurde nichts auf GitHub veroeffentlicht.
+Lernprojekt. [GitHub-Repository](https://github.com/FurGamer21/01-Traffic-Light-Controller) und
+[Release v1.0.0](https://github.com/FurGamer21/01-Traffic-Light-Controller/releases/tag/v1.0.0).
+Der Tag verweist unveraendert auf Commit `23c8dde`; das Quellpaket wurde
+direkt daraus erstellt. Nachfolgende Veroeffentlichungs- und Portfolio-
+Dokumentation auf main aendert den validierten Programmcode nicht.
 
 ## Umfang
 
