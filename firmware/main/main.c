@@ -38,10 +38,30 @@ void app_main(void)
 
     ampel(0, 0, 1);
 
-    while (gpio_get_level(TASTER) == 0)
+    while (1)
+{
+    if (gpio_get_level(TASTER) == 0)
     {
-        vTaskDelay(pdMS_TO_TICKS(20));
+        ampel(0, 1, 0);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+
+        ampel(1, 0, 0);
+        vTaskDelay(pdMS_TO_TICKS(5000));
+
+        ampel(1, 1, 0);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+
+        ampel(0, 0, 1);
+
+        // Warten, bis der Taster losgelassen wird
+        while (gpio_get_level(TASTER) == 0)
+        {
+            vTaskDelay(pdMS_TO_TICKS(20));
+        }
     }
+
+    vTaskDelay(pdMS_TO_TICKS(20));
+}
 
     while (1)
     {
